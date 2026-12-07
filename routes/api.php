@@ -55,3 +55,12 @@ Route::post('/product', function (Request $request) {
         'data' => DB::table('products')->find($id)
     ], 201);
 });
+
+//comment list
+Route::get('/comments', function () {
+    return response()->json([
+        'message' => 'success',
+        'data' => DB::table('comments')->get()
+    ]);
+});
+Route::post('/comment', [\App\Http\Controllers\CommentController::class, 'store']);
